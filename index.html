@@ -176,6 +176,12 @@
       color: var(--accent);
     }
 
+    .countdown-pill.grace {
+      border-color: rgba(99, 135, 168, 0.55);
+      color: #9dc0e0;
+      background: rgba(99, 135, 168, 0.14);
+    }
+
     .countdown-pill.overdue {
       border-color: rgba(194, 85, 85, 0.55);
       color: var(--danger);
@@ -204,13 +210,13 @@
       50% { transform: scale(1.35); opacity: 0.65; }
     }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
     .stat {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 8px;
+      padding: 12px 6px;
       text-align: center;
       backdrop-filter: blur(12px);
       transition: transform 0.28s var(--ease-spring), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
@@ -225,8 +231,9 @@
       100% { transform: scale(1); }
     }
 
-    .stat .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.13em; }
-    .stat .v { font-size: clamp(18px, 4.5vw, 22px); font-weight: 600; color: var(--accent); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .stat .l { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.11em; }
+    .stat .v { font-size: clamp(16px, 4vw, 20px); font-weight: 600; color: var(--accent); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .stat .sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
 
     .card {
       background: var(--card);
@@ -254,9 +261,9 @@
       80% { transform: translateX(5px); }
     }
 
-    .tabs {
+    .nav-tabs, .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
       gap: 6px;
       background: rgba(9, 9, 12, 0.65);
       padding: 5px;
@@ -264,7 +271,7 @@
       border: 1px solid var(--border);
     }
 
-    .tab-btn {
+    .nav-tab, .tab-btn {
       min-height: 36px;
       padding: 7px 8px;
       font-size: 12px;
@@ -274,7 +281,7 @@
       box-shadow: none;
     }
 
-    .tab-btn.active {
+    .nav-tab.active, .tab-btn.active {
       background: linear-gradient(135deg, #d6b06b, var(--accent));
       color: #0b0b0e;
       box-shadow: 0 4px 14px rgba(199, 157, 86, 0.25);
@@ -332,7 +339,7 @@
     @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
 
     input[type="text"], input[type="password"], input[type="number"], textarea {
-      flex: 1 1 160px;
+      flex: 1 1 150px;
       min-height: 42px;
       background: rgba(9, 9, 12, 0.85);
       border: 1px solid var(--border);
@@ -359,6 +366,75 @@
     }
     .list-item:last-child { border-bottom: none; }
 
+    .progress-wrap {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #e6c687);
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .perks-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .perk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 9, 12, 0.55);
+    }
+    .perk-row.unlocked { border-color: rgba(84, 163, 119, 0.45); color: var(--text); }
+    .perk-row.locked { color: var(--muted); }
+
+    .lot-card, .profile-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      background: rgba(9, 9, 12, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lot-card.settled { opacity: 0.72; }
+    .lot-head, .profile-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .lot-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(199, 157, 86, 0.45);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .lot-tag.closed { border-color: var(--border); color: var(--muted); }
+
+    .presence-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--muted);
+    }
+    .presence-dot.online { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .presence-dot.recent { background: var(--accent); }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
     .mono-box {
       background: #09090c;
       border: 1px dashed rgba(199, 157, 86, 0.4);
@@ -377,7 +453,7 @@
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 10px 12px;
-      max-height: 150px;
+      max-height: 160px;
       overflow-y: auto;
       font-size: 12px;
       color: var(--muted);
@@ -405,12 +481,13 @@
       body { padding: 34px 24px 64px; }
       .app { max-width: 700px; gap: 18px; }
       .card { padding: 22px 24px; }
-      .stats { gap: 14px; }
-      .stat { padding: 16px 12px; }
+      .stats { gap: 12px; }
+      .stat { padding: 14px 10px; }
       input[type="text"], input[type="password"], input[type="number"] { font-size: 14px; }
     }
 
     @media (max-width: 480px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
       .banner { flex-direction: column; align-items: stretch; }
       .banner-actions { width: 100%; }
       .banner-actions button { flex: 1; }
@@ -457,16 +534,119 @@
       </div>
 
       <div class="stats anim-in" style="--delay: 120ms;">
-        <div class="stat" id="statPts"><div class="l">Баланс Кисы</div><div class="v" id="pts">0</div></div>
-        <div class="stat" id="statDone"><div class="l">Отчётов</div><div class="v" id="done">0</div></div>
-        <div class="stat" id="statStreak"><div class="l">Серия</div><div class="v" id="streak">0</div></div>
+        <div class="stat" id="statPts">
+          <div class="l">Баланс Кисы</div>
+          <div class="v" id="pts">0</div>
+          <div class="sub" id="ptsSub">свободно: 0</div>
+        </div>
+        <div class="stat" id="statLvl">
+          <div class="l">Уровень</div>
+          <div class="v" id="lvlNum">1</div>
+          <div class="sub" id="multSub">x1.00</div>
+        </div>
+        <div class="stat" id="statDone">
+          <div class="l">Отчётов</div>
+          <div class="v" id="done">0</div>
+          <div class="sub" id="xpSub">0 XP</div>
+        </div>
+        <div class="stat" id="statStreak">
+          <div class="l">Серия</div>
+          <div class="v" id="streak">0</div>
+          <div class="sub">дней</div>
+        </div>
       </div>
 
-      <!-- АДМИН-ПАНЕЛЬ ГОСПОДИНА -->
-      <section class="card master-card hidden anim-in" id="adminPanel" style="--delay: 150ms;">
+      <nav class="nav-tabs anim-in" style="--delay: 140ms;" role="tablist">
+        <button class="nav-tab active" data-section="protocol">Протокол</button>
+        <button class="nav-tab" data-section="auction">Аукцион и ранги</button>
+        <button class="nav-tab hidden" id="adminNavTab" data-section="admin">Админка</button>
+      </nav>
+
+      <!-- РАЗДЕЛ 1: ПРОТОКОЛ -->
+      <div id="section-protocol" style="display:flex; flex-direction:column; gap:16px;">
+        <section class="card anim-in" style="--delay: 180ms;">
+          <div class="title">Текущий приказ для Кисы</div>
+          <div class="task-text" id="taskText">Запросите задание, когда готовы отчитаться.</div>
+          <div class="task-meta" id="taskMeta"></div>
+          <div class="row">
+            <button id="getTaskBtn">Получить приказ</button>
+            <button id="doneTaskBtn" class="secondary" disabled>Сдан</button>
+          </div>
+        </section>
+
+        <section class="card anim-in" style="--delay: 220ms;">
+          <div class="title">Дистанционные привилегии (списание баллов)</div>
+          <div id="rewards"></div>
+        </section>
+
+        <section class="card anim-in" style="--delay: 260ms;">
+          <div class="title" id="reportTitle">Доклад и коды от Хозяина</div>
+          <div class="row">
+            <button id="reportBtn" class="secondary">Сформировать доклад</button>
+            <button id="copyPulseBtn" class="secondary">Скопировать пульс</button>
+          </div>
+          <div class="mono-box" id="reportBox"></div>
+          <div class="row">
+            <input type="text" id="codeInput" placeholder="Введите код, ORDER:текст или PULSE|..." />
+            <button id="codeBtn" class="compact-btn" style="padding:10px 16px;">Применить</button>
+          </div>
+          <div class="toast" id="toast"></div>
+        </section>
+      </div>
+
+      <!-- РАЗДЕЛ 2: АУКЦИОН И РАНГИ -->
+      <div id="section-auction" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <section class="card">
+          <div class="lot-head">
+            <div>
+              <div class="title gold">Ранг и множитель баллов</div>
+              <div id="rankHeading" style="font-size:17px; font-weight:600; margin-top:2px;">Ур. 1 · Стажёр</div>
+            </div>
+            <div class="lot-tag" id="rankMultBadge">x1.00</div>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="xpBar"></div></div>
+          <div class="muted" id="xpProgressText">0 / 120 XP</div>
+          <div class="perks-list" id="perksList"></div>
+        </section>
+
+        <section class="card hidden" id="auctionCreatorCard">
+          <div class="title gold">Новый лот аукциона (Хозяин)</div>
+          <div class="row">
+            <input type="text" id="lotTitle" placeholder="Название лота (напр. Выбор сценария вечера)" />
+            <input type="number" id="lotStart" min="1" value="30" placeholder="Старт" style="max-width:110px;" />
+          </div>
+          <div class="row">
+            <input type="number" id="lotStep" min="1" value="10" placeholder="Шаг" style="max-width:100px;" />
+            <input type="number" id="lotBuyout" min="0" value="0" placeholder="Блиц (0 = нет)" style="max-width:130px;" />
+            <input type="text" id="lotCondition" placeholder="Доп. условие (опц.)" />
+          </div>
+          <div class="row">
+            <input type="text" id="lotCloses" placeholder="Окно закрытия (напр. 22:00)" />
+            <label class="check-label">
+              <input type="checkbox" id="lotVipOnly" />
+              <span>Только от 3 ур.</span>
+            </label>
+            <button id="createLotBtn" class="compact-btn">Выставить</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="title">Лоты аукциона</div>
+          <div id="lotsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </section>
+
+        <section class="card">
+          <div class="title">История ставок и торгов</div>
+          <div class="log-box" id="auctionHistory"></div>
+        </section>
+      </div>
+
+      <!-- РАЗДЕЛ 3: АДМИН-ПАНЕЛЬ ГОСПОДИНА -->
+      <section class="card master-card hidden" id="adminPanel">
         <div class="title gold">Админ-панель Господина</div>
         <div class="tabs" role="tablist">
           <button class="tab-btn active" data-tab="codes">Коды и баланс</button>
+          <button class="tab-btn" data-tab="users">Пользователи</button>
           <button class="tab-btn" data-tab="catalog">Приказы и награды</button>
           <button class="tab-btn" data-tab="system">Режим и бэкап</button>
         </div>
@@ -509,6 +689,25 @@
           <div class="log-box" id="adminLog"></div>
         </div>
 
+        <div id="tab-users" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="title">Профили и активность (локальный пульс + обмен)</div>
+          <div id="adminProfilesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+          <div class="title" style="margin-top:4px;">Редактирование профиля</div>
+          <div class="row">
+            <input type="text" id="profName" placeholder="Имя профиля" />
+            <input type="text" id="profStatus" placeholder="Статус (напр. На связи)" />
+            <button id="saveProfileBtn" class="compact-btn">Сохранить</button>
+          </div>
+
+          <div class="title" style="margin-top:4px;">Импорт пульса другого устройства</div>
+          <div class="row">
+            <input type="text" id="importPulseInput" placeholder="Вставьте PULSE|..." />
+            <button id="importPulseBtn" class="secondary compact-btn">Обновить</button>
+          </div>
+          <div class="toast" id="usersToast"></div>
+        </div>
+
         <div id="tab-catalog" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:12px;">
           <div class="title">Добавить задание в пул</div>
           <div class="row">
@@ -531,7 +730,8 @@
         <div id="tab-system" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:12px;">
           <div class="row">
             <input type="text" id="cfgTz" placeholder="Часовой пояс (напр. Europe/Berlin)" />
-            <input type="number" id="cfgHour" placeholder="Час окна" min="0" max="23" style="max-width:110px;" />
+            <input type="text" id="cfgDeadlineTime" placeholder="Окно HH:MM (напр. 22:00)" style="max-width:130px;" />
+            <input type="number" id="cfgGrace" placeholder="Буфер мин" min="0" max="180" style="max-width:110px;" />
             <button id="saveCfgBtn" class="compact-btn">Сохранить</button>
           </div>
           <div class="row">
@@ -547,46 +747,27 @@
 
           <div class="danger-zone">
             <div class="title" style="color:var(--danger);">Экстренный сброс данных</div>
-            <div class="muted">Полностью удаляет локальный прогресс, журнал, использованные коды и текущую сессию.</div>
+            <div class="muted">Полностью удаляет локальный прогресс, журнал, аукцион, профили, использованные коды и сессию.</div>
             <button class="danger" id="wipeBtn">Экстренный сброс локальных данных</button>
           </div>
         </div>
-      </section>
-
-      <section class="card anim-in" style="--delay: 200ms;">
-        <div class="title">Текущий приказ для Кисы</div>
-        <div class="task-text" id="taskText">Запросите задание, когда готовы отчитаться.</div>
-        <div class="task-meta" id="taskMeta"></div>
-        <div class="row">
-          <button id="getTaskBtn">Получить приказ</button>
-          <button id="doneTaskBtn" class="secondary" disabled>Сдан</button>
-        </div>
-      </section>
-
-      <section class="card anim-in" style="--delay: 250ms;">
-        <div class="title">Дистанционные привилегии (списание баллов)</div>
-        <div id="rewards"></div>
-      </section>
-
-      <section class="card anim-in" style="--delay: 300ms;">
-        <div class="title" id="reportTitle">Доклад и коды от Хозяина</div>
-        <div class="row">
-          <button id="reportBtn" class="secondary">Сформировать доклад</button>
-        </div>
-        <div class="mono-box" id="reportBox"></div>
-        <div class="row">
-          <input type="text" id="codeInput" placeholder="Введите код или ORDER:текст..." />
-          <button id="codeBtn" class="compact-btn" style="padding:10px 16px;">Применить</button>
-        </div>
-        <div class="toast" id="toast"></div>
       </section>
     </main>
   </div>
 
   <script>
+    const LEVEL_TIERS = [
+      { level: 1, title: "Стажёр", mult: 1.0, xpReq: 0, perk: "Базовые приказы и открытые лоты" },
+      { level: 2, title: "Исполнитель", mult: 1.15, xpReq: 120, perk: "Буфер доклада +15 мин к окну" },
+      { level: 3, title: "Доверенный", mult: 1.3, xpReq: 280, perk: "Доступ к закрытым VIP-лотам аукциона" },
+      { level: 4, title: "Близкий круг", mult: 1.5, xpReq: 500, perk: "Приоритет в торгах и бонус к серии" },
+      { level: 5, title: "Корона", mult: 1.75, xpReq: 800, perk: "Высший множитель и максимальный статус" }
+    ];
+
     const DEFAULTS = {
       tz: "Europe/Minsk",
-      deadlineHour: 22,
+      deadlineTime: "22:00",
+      graceMinutes: 0,
       salt: "LDR-SALT-CHANGE-ME",
       masterPhraseDev: "господин",
       kisaPhraseDev: "киса",
@@ -594,7 +775,6 @@
       kisaHash: "",
       tasks: [
         { text: "Голосовое (до 20 сек): ласково и послушно доложи, как прошёл день и чего ждёшь от Хозяина.", pts: 15, proof: "голосовое" },
-        { text: "Скриншот чистого экрана или закрытых лишних вкладок на час — отчёт о дисциплине.", pts: 15, proof: "скриншот" },
         { text: "Три коротких пункта: за что ты благодарна Хозяину сегодня.", pts: 10, proof: "текст" },
         { text: "Короткий план на ближайшие часы: какие задачи закроешь до связи.", pts: 15, proof: "текст" },
         { text: "Вечерний доклад ровно в контрольное окно: что сделала вовремя, а где ленилась.", pts: 25, proof: "голосовое / текст" }
@@ -610,13 +790,31 @@
     const SESSION_KEY = "ldr_protocol_role_session_v1";
     let armedWipe = false;
     let selectedPenalty = -10;
+    let activeSection = "protocol";
+
+    const defaultProfiles = () => ({
+      master: { name: "Хозяин", status: "Управляет протоколом", lastSeen: 0, visits: 0, actions: 0, device: "" },
+      kisa: { name: "Киса", status: "На связи", lastSeen: 0, visits: 0, actions: 0, device: "" }
+    });
 
     const defaultState = () => ({
-      pts: 0, done: 0, streak: 0, paused: false,
-      task: null, customOrder: null, usedCodes: [], redeemed: [], logs: [],
+      pts: 0,
+      reservedPts: 0,
+      xp: 0,
+      done: 0,
+      streak: 0,
+      paused: false,
+      task: null,
+      customOrder: null,
+      usedCodes: [],
+      redeemed: [],
+      logs: [],
+      profiles: defaultProfiles(),
+      auction: { lots: [], history: [] },
       config: {
         tz: DEFAULTS.tz,
-        deadlineHour: DEFAULTS.deadlineHour,
+        deadlineTime: DEFAULTS.deadlineTime,
+        graceMinutes: DEFAULTS.graceMinutes,
         salt: DEFAULTS.salt,
         masterPhraseDev: DEFAULTS.masterPhraseDev,
         kisaPhraseDev: DEFAULTS.kisaPhraseDev,
@@ -627,14 +825,46 @@
       rewards: structuredClone(DEFAULTS.rewards)
     });
 
-    let state = JSON.parse(localStorage.getItem(KEY) || "null") || defaultState();
-    state.config = { ...defaultState().config, ...(state.config || {}) };
-    state.tasks = Array.isArray(state.tasks) && state.tasks.length ? state.tasks : structuredClone(DEFAULTS.tasks);
-    state.rewards = Array.isArray(state.rewards) && state.rewards.length ? state.rewards : structuredClone(DEFAULTS.rewards);
-    state.logs = Array.isArray(state.logs) ? state.logs : [];
+    function normalizeState(raw) {
+      const base = defaultState();
+      const s = { ...base, ...(raw || {}) };
+      const rawCfg = (raw && raw.config) || {};
+      const migratedTime = /^\d{2}:\d{2}$/.test(String(rawCfg.deadlineTime || ""))
+        ? rawCfg.deadlineTime
+        : `${String(Math.min(23, Math.max(0, Number(rawCfg.deadlineHour ?? 22)))).padStart(2, "0")}:00`;
 
+      s.config = {
+        ...base.config,
+        ...rawCfg,
+        deadlineTime: migratedTime,
+        graceMinutes: Math.max(0, Number(rawCfg.graceMinutes ?? 0) || 0)
+      };
+      s.pts = Math.max(0, Number(s.pts) || 0);
+      s.reservedPts = Math.max(0, Number(s.reservedPts) || 0);
+      s.xp = Math.max(0, Number(s.xp) || 0);
+      s.done = Math.max(0, Number(s.done) || 0);
+      s.streak = Math.max(0, Number(s.streak) || 0);
+      s.tasks = Array.isArray(s.tasks) && s.tasks.length ? s.tasks : structuredClone(DEFAULTS.tasks);
+      s.rewards = Array.isArray(s.rewards) && s.rewards.length ? s.rewards : structuredClone(DEFAULTS.rewards);
+      s.logs = Array.isArray(s.logs) ? s.logs : [];
+      s.usedCodes = Array.isArray(s.usedCodes) ? s.usedCodes : [];
+      s.redeemed = Array.isArray(s.redeemed) ? s.redeemed : [];
+      s.profiles = {
+        ...defaultProfiles(),
+        ...(raw?.profiles || {}),
+        master: { ...defaultProfiles().master, ...(raw?.profiles?.master || {}) },
+        kisa: { ...defaultProfiles().kisa, ...(raw?.profiles?.kisa || {}) }
+      };
+      s.auction = {
+        lots: Array.isArray(s.auction?.lots) ? s.auction.lots : [],
+        history: Array.isArray(s.auction?.history) ? s.auction.history : []
+      };
+      return s;
+    }
+
+    let state = normalizeState(JSON.parse(localStorage.getItem(KEY) || "null"));
     let currentRole = sessionStorage.getItem(SESSION_KEY) || null;
-    let prevStats = { pts: state.pts, done: state.done, streak: state.streak };
+    let prevStats = { pts: state.pts, done: state.done, streak: state.streak, xp: state.xp };
     const $ = (id) => document.getElementById(id);
 
     document.addEventListener("pointerdown", (e) => {
@@ -650,6 +880,71 @@
       btn.appendChild(ripple);
       ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
     });
+
+    function shortDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/iPhone|iPad/i.test(ua)) return "iOS";
+      if (/Android/i.test(ua)) return "Android";
+      if (/Mac/i.test(ua)) return "macOS";
+      if (/Win/i.test(ua)) return "Windows";
+      return "Web";
+    }
+
+    function touchPresence(role, { countVisit = false, countAction = false } = {}) {
+      if (!role || !state.profiles?.[role]) return;
+      const p = state.profiles[role];
+      p.lastSeen = Date.now();
+      p.device = shortDeviceLabel();
+      if (countVisit) p.visits = (p.visits || 0) + 1;
+      if (countAction) p.actions = (p.actions || 0) + 1;
+    }
+
+    function formatPresence(lastSeen) {
+      if (!lastSeen) return { cls: "offline", text: "ещё не заходил" };
+      const diffSec = Math.max(0, Math.floor((Date.now() - lastSeen) / 1000));
+      if (diffSec < 75) return { cls: "online", text: "в сети" };
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return { cls: "recent", text: `был ${mins} мин назад` };
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return { cls: "recent", text: `был ${hours} ч назад` };
+      return { cls: "offline", text: `был ${Math.floor(hours / 24)} дн назад` };
+    }
+
+    function buildPulseString(role = currentRole) {
+      const p = state.profiles?.[role] || defaultProfiles().kisa;
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        r: role,
+        n: p.name,
+        s: p.status,
+        ts: Date.now(),
+        v: p.visits || 0,
+        a: p.actions || 0,
+        d: p.device || shortDeviceLabel()
+      }))));
+      return `PULSE|${payload}|SIG:${checksum(`PULSE|${payload}`)}`;
+    }
+
+    function applyPulseString(raw) {
+      const match = String(raw || "").trim().match(/^PULSE\|([^|]+)\|SIG:([A-Z0-9]+)$/i);
+      if (!match) return { ok: false, error: "Неверный формат PULSE." };
+      const [, payload, sig] = match;
+      if (checksum(`PULSE|${payload}`) !== sig.toUpperCase()) return { ok: false, error: "Подпись PULSE неверна." };
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(payload))));
+        if (!["master", "kisa"].includes(data.r)) return { ok: false, error: "Неизвестная роль." };
+        const p = state.profiles[data.r];
+        p.name = String(data.n || p.name).slice(0, 40);
+        p.status = String(data.s || p.status).slice(0, 80);
+        p.lastSeen = Number(data.ts) || Date.now();
+        p.visits = Math.max(p.visits || 0, Number(data.v) || 0);
+        p.actions = Math.max(p.actions || 0, Number(data.a) || 0);
+        p.device = String(data.d || p.device || "Web").slice(0, 24);
+        addLog(`Обновлён пульс ${data.r} (${p.name})`);
+        return { ok: true, role: data.r };
+      } catch {
+        return { ok: false, error: "Ошибка чтения данных PULSE." };
+      }
+    }
 
     async function sha256Hex(text) {
       if (globalThis.crypto?.subtle) {
@@ -675,10 +970,39 @@
       return (h >>> 0).toString(36).toUpperCase().slice(0, 6);
     }
 
+    function getLevelData(xp = state.xp) {
+      let current = LEVEL_TIERS[0];
+      for (const tier of LEVEL_TIERS) {
+        if (xp >= tier.xpReq) current = tier;
+      }
+      const next = LEVEL_TIERS.find((t) => t.xpReq > current.xpReq) || null;
+      const pct = next
+        ? Math.max(0, Math.min(100, ((xp - current.xpReq) / (next.xpReq - current.xpReq)) * 100))
+        : 100;
+      return { ...current, next, pct };
+    }
+
+    function getEffectiveMultiplier() {
+      const lvl = getLevelData(state.xp);
+      const streakBonus = Math.min(state.streak * 0.05, 0.25);
+      return Number((lvl.mult + streakBonus).toFixed(2));
+    }
+
+    function availablePts() {
+      return Math.max(0, state.pts - state.reservedPts);
+    }
+
     function addLog(text) {
       const stamp = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
       state.logs.unshift(`[${stamp}] ${text}`);
-      state.logs = state.logs.slice(0, 40);
+      state.logs = state.logs.slice(0, 50);
+    }
+
+    function addAuctionHistory(text) {
+      const stamp = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      const sig = checksum(`AUCT|${stamp}|${text}`);
+      state.auction.history.unshift(`[${stamp}] ${text} • SIG:${sig}`);
+      state.auction.history = state.auction.history.slice(0, 50);
     }
 
     function replayAnim(el, className) {
@@ -721,31 +1045,61 @@
     }
 
     function formatDuration(totalSec) {
-      const s = Math.max(0, totalSec);
+      const s = Math.max(0, Math.floor(totalSec));
       const hh = String(Math.floor(s / 3600)).padStart(2, "0");
       const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
       const ss = String(s % 60).padStart(2, "0");
       return `${hh}:${mm}:${ss}`;
     }
 
-    function updateCountdown() {
+    function getWindowInfo() {
       const { hour, minute, second } = getMasterClockParts();
       const nowSec = hour * 3600 + minute * 60 + second;
-      const deadlineSec = Number(state.config.deadlineHour) * 3600;
-      const diff = deadlineSec - nowSec;
+      const [dh, dm] = String(state.config.deadlineTime || "22:00").split(":").map(Number);
+      const deadlineSec = ((Number.isFinite(dh) ? dh : 22) * 3600) + ((Number.isFinite(dm) ? dm : 0) * 60);
+      const lvl = getLevelData(state.xp);
+      const extraBufferMin = lvl.level >= 2 ? 15 : 0;
+      const graceSec = (Number(state.config.graceMinutes || 0) + extraBufferMin) * 60;
+      const hardLimitSec = deadlineSec + graceSec;
+
+      if (nowSec <= deadlineSec) {
+        return { mode: "open", diffSec: deadlineSec - nowSec, label: "окно доклада открыто", hour, minute };
+      }
+      if (nowSec <= hardLimitSec) {
+        return { mode: "grace", diffSec: hardLimitSec - nowSec, label: "льготный буфер окна", hour, minute };
+      }
+      return { mode: "overdue", diffSec: nowSec - hardLimitSec, label: "контрольное окно закрыто", hour, minute };
+    }
+
+    function updateCountdown() {
+      const info = getWindowInfo();
       const pill = $("countdownPill");
       if (!pill) return;
 
-      if (diff >= 0) {
-        pill.classList.remove("overdue");
-        pill.textContent = `До окна (${String(state.config.deadlineHour).padStart(2, "0")}:00): ${formatDuration(diff)}`;
+      pill.classList.remove("overdue", "grace");
+      if (info.mode === "open") {
+        pill.textContent = `До окна (${state.config.deadlineTime}): ${formatDuration(info.diffSec)}`;
+      } else if (info.mode === "grace") {
+        pill.classList.add("grace");
+        pill.textContent = `Буфер закрытия: ${formatDuration(info.diffSec)}`;
       } else {
         pill.classList.add("overdue");
-        pill.textContent = `Окно закрыто • просрочка ${formatDuration(-diff)}`;
+        pill.textContent = `Окно закрыто • просрочка ${formatDuration(info.diffSec)}`;
       }
 
-      const windowState = hour <= state.config.deadlineHour ? "окно доклада открыто" : "контрольное окно закрыто";
-      $("clockInfo").textContent = `Время Хозяина (${state.config.tz}): ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} (${windowState})`;
+      $("clockInfo").textContent =
+        `Время Хозяина (${state.config.tz}): ${String(info.hour).padStart(2, "0")}:${String(info.minute).padStart(2, "0")} (${info.label})`;
+    }
+
+    function setSection(section) {
+      if (section === "admin" && currentRole !== "master") section = "protocol";
+      activeSection = section;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === section);
+      });
+      $("section-protocol").classList.toggle("hidden", section !== "protocol");
+      $("section-auction").classList.toggle("hidden", section !== "auction");
+      $("adminPanel").classList.toggle("hidden", section !== "admin");
     }
 
     function setRole(role) {
@@ -760,24 +1114,32 @@
       const badge = $("roleBadge");
       badge.classList.toggle("hidden", !loggedIn);
       if (role === "master") {
-        badge.textContent = "Учётная запись: Хозяин (Admin)";
+        const p = state.profiles.master;
+        badge.textContent = `${p.name} · Хозяин (Admin)`;
         badge.classList.remove("kisa");
-        $("adminPanel").classList.remove("hidden");
-        $("reportTitle").textContent = "Доклад и применение кодов";
+        $("adminNavTab").classList.remove("hidden");
+        $("auctionCreatorCard").classList.remove("hidden");
+        touchPresence("master", { countVisit: true });
+        localStorage.setItem(KEY, JSON.stringify(state));
       } else if (role === "kisa") {
-        badge.textContent = "Учётная запись: Послушная киса";
+        const p = state.profiles.kisa;
+        badge.textContent = `${p.name} · Послушная киса`;
         badge.classList.add("kisa");
-        $("adminPanel").classList.add("hidden");
-        $("reportTitle").textContent = "Доклад и коды от Хозяина";
+        $("adminNavTab").classList.add("hidden");
+        $("auctionCreatorCard").classList.add("hidden");
+        if (activeSection === "admin") activeSection = "protocol";
+        touchPresence("kisa", { countVisit: true });
+        localStorage.setItem(KEY, JSON.stringify(state));
       }
       replayAnim(badge, "role-badge");
       if (loggedIn) {
-        document.querySelectorAll("#mainApp .anim-in").forEach((el) => replayAnim(el, "anim-in"));
+        setSection(activeSection);
         render({ animateStats: false });
       }
     }
 
     function save(opts = {}) {
+      touchPresence(currentRole, { countAction: true });
       localStorage.setItem(KEY, JSON.stringify(state));
       render(opts);
     }
@@ -803,10 +1165,168 @@
       localStorage.removeItem(KEY);
       sessionStorage.removeItem(SESSION_KEY);
       state = defaultState();
-      prevStats = { pts: 0, done: 0, streak: 0 };
+      prevStats = { pts: 0, done: 0, streak: 0, xp: 0 };
       ["reportBox", "genCodeOut", "genOrderOut"].forEach(id => { $(id).textContent = ""; $(id).style.display = "none"; });
       toast("Локальные данные удалены.", "lockToast");
       setRole(null);
+    }
+
+    function renderUsersAdmin() {
+      const box = $("adminProfilesList");
+      if (!box) return;
+      const roles = [
+        ["master", "Хозяин (Admin)"],
+        ["kisa", "Послушная киса"]
+      ];
+      box.innerHTML = roles.map(([roleKey, roleTitle]) => {
+        const p = state.profiles[roleKey] || {};
+        const pres = formatPresence(p.lastSeen);
+        const activeNow = currentRole === roleKey ? " • текущая сессия" : "";
+        return `
+          <div class="profile-card">
+            <div class="profile-head">
+              <div>
+                <strong>${p.name || roleTitle}</strong>
+                <span class="muted">(${roleTitle}${activeNow})</span>
+              </div>
+              <div><span class="presence-dot ${pres.cls}"></span><span>${pres.text}</span></div>
+            </div>
+            <div class="muted">Статус: ${p.status || "—"} • Устройство: ${p.device || "—"}</div>
+            <div class="muted">Входов: ${p.visits || 0} • Действий: ${p.actions || 0}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (currentRole && state.profiles[currentRole]) {
+        if (document.activeElement !== $("profName")) $("profName").value = state.profiles[currentRole].name || "";
+        if (document.activeElement !== $("profStatus")) $("profStatus").value = state.profiles[currentRole].status || "";
+      }
+    }
+
+    function renderLevelsAndAuction() {
+      const lvl = getLevelData(state.xp);
+      const mult = getEffectiveMultiplier();
+      $("rankHeading").textContent = `Ур. ${lvl.level} · ${lvl.title}`;
+      $("rankMultBadge").textContent = `x${mult.toFixed(2)}`;
+      $("xpBar").style.width = `${lvl.pct}%`;
+      $("xpProgressText").textContent = lvl.next
+        ? `${state.xp} / ${lvl.next.xpReq} XP до «${lvl.next.title}»`
+        : `${state.xp} XP · максимальный ранг`;
+
+      const perksBox = $("perksList");
+      perksBox.innerHTML = LEVEL_TIERS.map(t => {
+        const unlocked = state.xp >= t.xpReq;
+        return `<div class="perk-row ${unlocked ? "unlocked" : "locked"}">
+          <span>Ур. ${t.level} (${t.mult.toFixed(2)}x) — ${t.perk}</span>
+          <span>${unlocked ? "✓" : `${t.xpReq} XP`}</span>
+        </div>`;
+      }).join("");
+
+      const lotsBox = $("lotsList");
+      lotsBox.innerHTML = "";
+      if (!state.auction.lots.length) {
+        lotsBox.innerHTML = '<div class="muted">Активных лотов пока нет.</div>';
+      } else {
+        state.auction.lots.forEach(lot => {
+          const card = document.createElement("div");
+          card.className = `lot-card ${lot.status === "settled" ? "settled" : ""}`;
+          const minBid = lot.currentBid > 0 ? lot.currentBid + lot.step : lot.startBid;
+          const vipBlocked = lot.vipOnly && lvl.level < 3 && currentRole !== "master";
+
+          card.innerHTML = `
+            <div class="lot-head">
+              <div>
+                <div style="font-weight:600;">${lot.title}</div>
+                <div class="muted">Старт: ${lot.startBid} • Шаг: ${lot.step}${lot.buyout ? ` • Блиц: ${lot.buyout}` : ""}${lot.closesAt ? ` • До ${lot.closesAt}` : ""}</div>
+                ${lot.condition ? `<div class="muted">Условие: ${lot.condition}</div>` : ""}
+              </div>
+              <span class="lot-tag ${lot.status === "settled" ? "closed" : ""}">${lot.status === "open" ? (lot.vipOnly ? "VIP 3+" : "Открыт") : "Закрыт"}</span>
+            </div>
+            <div style="font-size:13px; color:var(--accent);">
+              ${lot.leader ? `Лидер: ${lot.leader} (${lot.currentBid} б.)` : "Ставок пока нет"}
+            </div>
+          `;
+
+          if (lot.status === "open") {
+            const actions = document.createElement("div");
+            actions.className = "row";
+
+            const bidBtn = document.createElement("button");
+            bidBtn.className = "mini";
+            bidBtn.textContent = `Ставка ${minBid}`;
+            bidBtn.disabled = vipBlocked || state.paused || (availablePts() + (lot.leader === "Киса" ? lot.currentBid : 0)) < minBid;
+            bidBtn.onclick = () => placeBid(lot.id, minBid, false);
+            actions.appendChild(bidBtn);
+
+            if (lot.buyout > 0) {
+              const buyBtn = document.createElement("button");
+              buyBtn.className = "secondary mini";
+              buyBtn.textContent = `Блиц ${lot.buyout}`;
+              buyBtn.disabled = vipBlocked || state.paused || (availablePts() + (lot.leader === "Киса" ? lot.currentBid : 0)) < lot.buyout;
+              buyBtn.onclick = () => placeBid(lot.id, lot.buyout, true);
+              actions.appendChild(buyBtn);
+            }
+
+            if (currentRole === "master") {
+              const settleBtn = document.createElement("button");
+              settleBtn.className = "secondary mini";
+              settleBtn.textContent = "Завершить лот";
+              settleBtn.onclick = () => settleLot(lot.id);
+              actions.appendChild(settleBtn);
+            }
+
+            if (vipBlocked) {
+              const note = document.createElement("div");
+              note.className = "muted";
+              note.textContent = "Требуется 3 уровень для участия.";
+              card.appendChild(note);
+            }
+            card.appendChild(actions);
+          }
+
+          lotsBox.appendChild(card);
+        });
+      }
+
+      const histBox = $("auctionHistory");
+      histBox.innerHTML = state.auction.history.length
+        ? state.auction.history.map(line => `<div>${line}</div>`).join("")
+        : '<div class="muted">История торгов пуста.</div>';
+    }
+
+    function placeBid(lotId, amount, isBuyout) {
+      const lot = state.auction.lots.find(l => l.id === lotId);
+      if (!lot || lot.status !== "open") return;
+      const refundSame = lot.leader === "Киса" ? lot.currentBid : 0;
+      if (availablePts() + refundSame < amount) return toast("Недостаточно свободных баллов.");
+
+      if (lot.leader) state.reservedPts = Math.max(0, state.reservedPts - lot.currentBid);
+      state.reservedPts += amount;
+      lot.currentBid = amount;
+      lot.leader = "Киса";
+      addAuctionHistory(`${isBuyout ? "Блиц" : "Ставка"} ${amount} б. на «${lot.title}»`);
+      if (isBuyout) {
+        settleLot(lotId, true);
+      } else {
+        toast(`Ставка ${amount} б. зафиксирована.`);
+        save({ animateStats: false });
+      }
+    }
+
+    function settleLot(lotId, fromBuyout = false) {
+      const lot = state.auction.lots.find(l => l.id === lotId);
+      if (!lot || lot.status === "settled") return;
+      lot.status = "settled";
+      if (lot.leader && lot.currentBid > 0) {
+        state.reservedPts = Math.max(0, state.reservedPts - lot.currentBid);
+        state.pts = Math.max(0, state.pts - lot.currentBid);
+        addAuctionHistory(`Лот «${lot.title}» закрыт: ${lot.leader} (-${lot.currentBid} б.)`);
+        addLog(`Аукцион: «${lot.title}» списано ${lot.currentBid} б.`);
+      } else {
+        addAuctionHistory(`Лот «${lot.title}» закрыт без ставок`);
+      }
+      toast(fromBuyout ? `Блиц-выкуп: «${lot.title}» ваш.` : `Лот «${lot.title}» завершён.`);
+      save();
     }
 
     function renderAdminLists() {
@@ -815,7 +1335,7 @@
       state.tasks.forEach((t, idx) => {
         const row = document.createElement("div");
         row.className = "list-item";
-        row.innerHTML = `<div><div>${t.text}</div><div class="muted">${t.proof} • +${t.pts} б.</div></div>`;
+        row.innerHTML = `<div><div>${t.text}</div><div class="muted">${t.proof} • база +${t.pts} б.</div></div>`;
         const del = document.createElement("button");
         del.className = "danger mini";
         del.textContent = "Удалить";
@@ -851,12 +1371,16 @@
         : '<div class="muted">Пока записей нет.</div>';
 
       $("cfgTz").value = state.config.tz;
-      $("cfgHour").value = state.config.deadlineHour;
+      $("cfgDeadlineTime").value = state.config.deadlineTime;
+      $("cfgGrace").value = state.config.graceMinutes;
       $("cfgSalt").value = state.config.salt;
+      renderUsersAdmin();
     }
 
     function render({ animateStats = true, swapTask = false } = {}) {
       updateCountdown();
+      const lvl = getLevelData(state.xp);
+      const mult = getEffectiveMultiplier();
 
       $("banner").classList.toggle("paused", state.paused);
       $("statusLabel").innerHTML = state.paused
@@ -871,12 +1395,17 @@
         if (prevStats.pts !== state.pts) replayAnim($("statPts"), "bump");
         if (prevStats.done !== state.done) replayAnim($("statDone"), "bump");
         if (prevStats.streak !== state.streak) replayAnim($("statStreak"), "bump");
+        if (prevStats.xp !== state.xp) replayAnim($("statLvl"), "bump");
       } else {
         $("pts").textContent = state.pts;
         $("done").textContent = state.done;
         $("streak").textContent = state.streak;
       }
-      prevStats = { pts: state.pts, done: state.done, streak: state.streak };
+      $("ptsSub").textContent = `свободно: ${availablePts()}`;
+      $("lvlNum").textContent = lvl.level;
+      $("multSub").textContent = `x${mult.toFixed(2)}`;
+      $("xpSub").textContent = `${state.xp} XP`;
+      prevStats = { pts: state.pts, done: state.done, streak: state.streak, xp: state.xp };
 
       $("getTaskBtn").disabled = state.paused;
       const taskEl = $("taskText");
@@ -885,8 +1414,9 @@
         $("taskMeta").textContent = "Персональный приказ Хозяина";
         $("doneTaskBtn").disabled = state.paused;
       } else if (state.task) {
+        const previewPts = Math.round(state.task.pts * mult);
         taskEl.textContent = state.task.text;
-        $("taskMeta").textContent = `Доказательство: ${state.task.proof} • +${state.task.pts} баллов`;
+        $("taskMeta").textContent = `Доказательство: ${state.task.proof} • +${previewPts} баллов (x${mult.toFixed(2)})`;
         $("doneTaskBtn").disabled = state.paused;
       } else {
         taskEl.textContent = "Запросите задание, когда готовы отчитаться.";
@@ -900,14 +1430,14 @@
       state.rewards.forEach((r) => {
         const row = document.createElement("div");
         row.className = "list-item";
-        const canAfford = !state.paused && state.pts >= r.cost;
+        const canAfford = !state.paused && availablePts() >= r.cost;
         row.innerHTML = `<div><div>${r.title}</div><div class="muted">${r.cost} баллов</div></div>`;
         const btn = document.createElement("button");
         btn.className = "mini";
         btn.textContent = "Запросить";
         btn.disabled = !canAfford;
         btn.onclick = () => {
-          state.pts -= r.cost;
+          state.pts = Math.max(0, state.pts - r.cost);
           state.redeemed.push({ id: r.id, at: Date.now() });
           addLog(`Запрос привилегии «${r.title}» (-${r.cost} б.)`);
           toast(`Списано ${r.cost}. Отправьте доклад Хозяину.`);
@@ -917,15 +1447,20 @@
         box.appendChild(row);
       });
 
+      renderLevelsAndAuction();
       if (currentRole === "master") renderAdminLists();
     }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.onclick = () => setSection(btn.dataset.section);
+    });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["codes", "catalog", "system"].forEach(name => {
+        ["codes", "users", "catalog", "system"].forEach(name => {
           $(`tab-${name}`).classList.toggle("hidden", name !== tab);
         });
       };
@@ -965,6 +1500,31 @@
       save({ animateStats: false });
       toast("Код скопирован — отправьте его Кисе.", "toast", "ok");
     }
+
+    $("createLotBtn").onclick = () => {
+      if (currentRole !== "master") return;
+      const title = $("lotTitle").value.trim();
+      if (!title) return;
+      const lot = {
+        id: `lot_${Date.now().toString(36)}`,
+        title,
+        startBid: Math.max(1, parseInt($("lotStart").value, 10) || 30),
+        step: Math.max(1, parseInt($("lotStep").value, 10) || 10),
+        buyout: Math.max(0, parseInt($("lotBuyout").value, 10) || 0),
+        condition: $("lotCondition").value.trim(),
+        closesAt: $("lotCloses").value.trim(),
+        vipOnly: $("lotVipOnly").checked,
+        currentBid: 0,
+        leader: null,
+        status: "open"
+      };
+      state.auction.lots.unshift(lot);
+      $("lotTitle").value = "";
+      $("lotCondition").value = "";
+      addAuctionHistory(`Создан лот «${lot.title}» (старт ${lot.startBid})`);
+      save({ animateStats: false });
+      toast("Лот выставлен.", "toast", "ok");
+    };
 
     document.querySelectorAll("#penaltyPresets button[data-penalty]").forEach(btn => {
       btn.onclick = () => {
@@ -1013,7 +1573,37 @@
       }
     };
 
-    $("directPlusBtn").onclick = () => { state.pts += 10; addLog("Хозяин начислил +10 б."); save(); toast("+10 баллов."); };
+    $("saveProfileBtn").onclick = () => {
+      if (!currentRole) return;
+      const p = state.profiles[currentRole];
+      p.name = ($("profName").value.trim() || (currentRole === "master" ? "Хозяин" : "Киса")).slice(0, 40);
+      p.status = $("profStatus").value.trim().slice(0, 80);
+      addLog(`Обновлён профиль ${currentRole}: ${p.name}`);
+      save({ animateStats: false });
+      setRole(currentRole);
+      toast("Профиль сохранён.", "usersToast", "ok");
+    };
+
+    $("importPulseBtn").onclick = () => {
+      const res = applyPulseString($("importPulseInput").value);
+      if (!res.ok) return toast(res.error, "usersToast", "err");
+      $("importPulseInput").value = "";
+      localStorage.setItem(KEY, JSON.stringify(state));
+      renderUsersAdmin();
+      toast(`Пульс ${res.role} обновлён.`, "usersToast", "ok");
+    };
+
+    $("copyPulseBtn").onclick = () => {
+      const pulse = buildPulseString(currentRole);
+      const out = $("reportBox");
+      out.textContent = pulse;
+      out.style.display = "block";
+      replayAnim(out, "mono-box");
+      navigator.clipboard?.writeText(pulse).catch(() => {});
+      toast("Пульс скопирован.", "toast", "ok");
+    };
+
+    $("directPlusBtn").onclick = () => { state.pts += 10; state.xp += 10; addLog("Хозяин начислил +10 б. и XP"); save(); toast("+10 баллов и XP."); };
     $("directMinusBtn").onclick = () => { state.pts = Math.max(0, state.pts - 10); addLog("Хозяин списал -10 б."); save(); toast("-10 баллов."); };
     $("clearOrderBtn").onclick = () => { state.customOrder = null; addLog("Хозяин снял персональный приказ."); save({ animateStats: false, swapTask: true }); toast("Приказ снят."); };
 
@@ -1042,10 +1632,13 @@
 
     $("saveCfgBtn").onclick = () => {
       const tz = $("cfgTz").value.trim() || "Europe/Minsk";
-      const hour = Math.min(23, Math.max(0, parseInt($("cfgHour").value, 10) || 22));
+      const rawTime = $("cfgDeadlineTime").value.trim();
+      const deadlineTime = /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : "22:00";
+      const graceMinutes = Math.max(0, Math.min(180, parseInt($("cfgGrace").value, 10) || 0));
       state.config.tz = tz;
-      state.config.deadlineHour = hour;
-      addLog(`Обновлён график: ${tz}, до ${hour}:00`);
+      state.config.deadlineTime = deadlineTime;
+      state.config.graceMinutes = graceMinutes;
+      addLog(`Обновлён график: ${tz}, до ${deadlineTime} (+${graceMinutes} мин)`);
       save({ animateStats: false });
       toast("График сохранён.", "adminToast", "ok");
     };
@@ -1067,7 +1660,7 @@
     $("importJsonBtn").onclick = () => {
       try {
         const parsed = JSON.parse($("backupArea").value);
-        state = { ...defaultState(), ...parsed };
+        state = normalizeState(parsed);
         save({ swapTask: true });
         toast("Состояние импортировано.", "adminToast", "ok");
       } catch {
@@ -1098,24 +1691,30 @@
         state.customOrder = null;
         state.done += 1;
         state.streak += 1;
-        addLog("Сдан персональный приказ");
+        state.xp += 15;
+        addLog("Сдан персональный приказ (+15 XP)");
         toast("Персональный приказ отмечен как сданный.");
         save({ swapTask: true });
         return;
       }
       if (!state.task) return;
-      state.pts += state.task.pts;
+      const mult = getEffectiveMultiplier();
+      const awarded = Math.round(state.task.pts * mult);
+      state.pts += awarded;
+      state.xp += state.task.pts;
       state.done += 1;
-      const { hour } = getMasterClockParts();
-      state.streak += hour <= state.config.deadlineHour ? 1 : 0;
-      addLog(`Сдан приказ (+${state.task.pts} б.)`);
-      toast(`Умница: +${state.task.pts} баллов. Отправь доклад Хозяину.`);
+      const win = getWindowInfo();
+      state.streak += win.mode !== "overdue" ? 1 : 0;
+      addLog(`Сдан приказ (+${awarded} б., x${mult.toFixed(2)}, +${state.task.pts} XP)`);
+      toast(`Умница: +${awarded} баллов. Отправь доклад Хозяину.`);
       state.task = null;
       save({ swapTask: true });
     };
 
     $("reportBtn").onclick = () => {
-      const base = `LDR|PTS:${state.pts}|DONE:${state.done}|STR:${state.streak}|RED:${state.redeemed.length}|PAUSED:${state.paused ? 1 : 0}`;
+      const lvl = getLevelData(state.xp);
+      const mult = getEffectiveMultiplier();
+      const base = `LDR|PTS:${state.pts}|LVL:${lvl.level}|MULT:${mult.toFixed(2)}|DONE:${state.done}|STR:${state.streak}|RED:${state.redeemed.length}|PAUSED:${state.paused ? 1 : 0}`;
       const line = `${base}|SIG:${checksum(base)}`;
       const out = $("reportBox");
       out.textContent = line;
@@ -1129,6 +1728,14 @@
       const raw = $("codeInput").value.trim();
       $("codeInput").value = "";
       if (!raw) return;
+
+      if (raw.toUpperCase().startsWith("PULSE|")) {
+        const res = applyPulseString(raw);
+        if (!res.ok) return toast(res.error, "toast", "err");
+        localStorage.setItem(KEY, JSON.stringify(state));
+        render({ animateStats: false });
+        return toast(`Пульс ${res.role} обновлён.`, "toast", "ok");
+      }
 
       if (raw.toUpperCase().startsWith("ORDER:")) {
         state.customOrder = raw.slice(6).trim();
@@ -1153,6 +1760,7 @@
         const delta = parseInt(parts[1], 10);
         if (Number.isNaN(delta)) return toast("Ошибка в баллах кода.", "toast", "err");
         state.pts = Math.max(0, state.pts + delta);
+        if (delta > 0) state.xp += delta;
         state.usedCodes.push(raw.toUpperCase());
         addLog(`Применён код ${raw.toUpperCase()} (${delta >= 0 ? "+" : ""}${delta} б.)`);
         toast(delta >= 0 ? `Умница! Начислено +${delta} баллов.` : `Штраф: ${delta} баллов.`);
@@ -1161,6 +1769,14 @@
 
       toast("Код не распознан.", "toast", "err");
     };
+
+    setInterval(() => {
+      if (!currentRole) return;
+      updateCountdown();
+      touchPresence(currentRole);
+      localStorage.setItem(KEY, JSON.stringify(state));
+      if (currentRole === "master") renderUsersAdmin();
+    }, 20000);
 
     setInterval(() => {
       if (currentRole) updateCountdown();
