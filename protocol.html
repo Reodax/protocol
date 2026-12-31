@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Протокол: Хозяин и Киса</title>
+  <style>
+    :root {
+      --bg: #09090c;
+      --card: rgba(20, 20, 27, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ece9e4;
+      --muted: #938f9d;
+      --accent: #c79d56;
+      --accent-soft: rgba(199, 157, 86, 0.14);
+      --kisa: #d18fb0;
+      --kisa-soft: rgba(209, 143, 176, 0.14);
+      --pause: #6387a8;
+      --danger: #c25555;
+      --ok: #54a377;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-left))
+        max(52px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-right));
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(199, 157, 86, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(209, 143, 176, 0.11), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(99, 135, 168, 0.12), transparent 50%);
+      filter: blur(44px);
+      animation: ambientDrift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      50% { transform: translate3d(2%, 1.5%, 0) scale(1.05); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(0.98); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 0 14px;
+      border-bottom: 1px solid var(--border);
+      animation: cardEnter 0.65s var(--ease-out) both;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(21px, 5vw, 26px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: linear-gradient(120deg, #f5f2ec 20%, var(--accent) 55%, #f5f2ec 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 7s linear infinite;
+    }
+
+    @keyframes shimmerText { to { background-position: 200% center; } }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(199, 157, 86, 0.4);
+      animation: badgePop 0.45s var(--ease-spring) both;
+    }
+
+    .role-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .role-badge.kisa {
+      background: var(--kisa-soft);
+      color: var(--kisa);
+      border-color: rgba(209, 143, 176, 0.42);
+    }
+
+    @keyframes badgePop {
+      from { opacity: 0; transform: scale(0.84) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .banner {
+      background: linear-gradient(135deg, rgba(199, 157, 86, 0.15), rgba(20, 20, 27, 0.92));
+      border: 1px solid rgba(199, 157, 86, 0.35);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+    }
+
+    .banner.paused {
+      background: linear-gradient(135deg, rgba(99, 135, 168, 0.18), rgba(20, 20, 27, 0.92));
+      border-color: rgba(99, 135, 168, 0.48);
+    }
+
+    .banner-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      background: rgba(9, 9, 12, 0.65);
+      border: 1px solid rgba(199, 157, 86, 0.32);
+      color: var(--accent);
+    }
+
+    .countdown-pill.overdue {
+      border-color: rgba(194, 85, 85, 0.55);
+      color: var(--danger);
+      background: rgba(194, 85, 85, 0.12);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      margin-right: 7px;
+      box-shadow: 0 0 10px var(--ok);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    .banner.paused .status-dot {
+      background: var(--pause);
+      box-shadow: 0 0 10px var(--pause);
+      animation-duration: 3.8s;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 8px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s var(--ease-spring), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+    }
+
+    .stat:hover { transform: translateY(-2px); border-color: rgba(199, 157, 86, 0.35); }
+    .stat.bump { animation: statBump 0.55s var(--ease-spring); border-color: rgba(199, 157, 86, 0.75); box-shadow: 0 0 24px rgba(199, 157, 86, 0.2); }
+
+    @keyframes statBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.07) translateY(-3px); }
+      100% { transform: scale(1); }
+    }
+
+    .stat .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.13em; }
+    .stat .v { font-size: clamp(18px, 4.5vw, 22px); font-weight: 600; color: var(--accent); margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+    }
+
+    .card.anim-in { animation: cardEnter 0.55s var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .card.master-card { border-color: rgba(199, 157, 86, 0.45); box-shadow: 0 14px 40px rgba(199, 157, 86, 0.1); }
+    .card.shake { animation: cardShake 0.42s var(--ease-out); border-color: rgba(194, 85, 85, 0.7); }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(9, 9, 12, 0.65);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      min-height: 36px;
+      padding: 7px 8px;
+      font-size: 12px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d6b06b, var(--accent));
+      color: #0b0b0e;
+      box-shadow: 0 4px 14px rgba(199, 157, 86, 0.25);
+    }
+
+    .title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); }
+    .title.gold { color: var(--accent); }
+
+    .task-text { font-size: clamp(15px, 3.8vw, 16.5px); min-height: 52px; display: flex; align-items: center; }
+    .task-text.swap { animation: textSwap 0.4s var(--ease-out); }
+
+    @keyframes textSwap {
+      from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .task-meta { font-size: 12px; color: var(--accent); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button {
+      flex: 1 1 auto;
+      min-height: 42px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d6b06b, var(--accent));
+      color: #0b0b0e;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.25s var(--ease-out), filter 0.2s ease;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1.5px); box-shadow: 0 8px 20px rgba(199, 157, 86, 0.28); filter: brightness(1.05); }
+    button:active:not(:disabled) { transform: scale(0.96); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    button.secondary { background: rgba(255, 255, 255, 0.02); color: var(--text); border: 1px solid var(--border); }
+    button.secondary:hover:not(:disabled) { border-color: rgba(199, 157, 86, 0.45); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+    button.pause-btn { background: rgba(99, 135, 168, 0.1); color: var(--pause); border: 1px solid rgba(99, 135, 168, 0.45); }
+    button.danger { background: rgba(194, 85, 85, 0.08); color: var(--danger); border: 1px solid rgba(194, 85, 85, 0.45); }
+    button.mini { flex: 0 0 auto; min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+      animation: rippleAnim 0.55s var(--ease-out) forwards;
+    }
+    @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
+
+    input[type="text"], input[type="password"], input[type="number"], textarea {
+      flex: 1 1 160px;
+      min-height: 42px;
+      background: rgba(9, 9, 12, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    textarea { width: 100%; min-height: 92px; font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, monospace; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(199, 157, 86, 0.16); }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .list-item:last-child { border-bottom: none; }
+
+    .mono-box {
+      background: #09090c;
+      border: 1px dashed rgba(199, 157, 86, 0.4);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      color: var(--text);
+      word-break: break-all;
+      display: none;
+      animation: textSwap 0.35s var(--ease-out);
+    }
+
+    .log-box {
+      background: #09090c;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .danger-zone {
+      border-top: 1px solid rgba(194, 85, 85, 0.28);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast { text-align: center; font-size: 13px; min-height: 20px; color: var(--accent); }
+    .toast.show { animation: badgePop 0.35s var(--ease-spring); }
+    .toast.ok { color: var(--ok); }
+    .toast.err { color: var(--danger); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .hidden { display: none !important; }
+
+    @media (min-width: 768px) {
+      body { padding: 34px 24px 64px; }
+      .app { max-width: 700px; gap: 18px; }
+      .card { padding: 22px 24px; }
+      .stats { gap: 14px; }
+      .stat { padding: 16px 12px; }
+      input[type="text"], input[type="password"], input[type="number"] { font-size: 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .banner { flex-direction: column; align-items: stretch; }
+      .banner-actions { width: 100%; }
+      .banner-actions button { flex: 1; }
+      .row > button.compact-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <header>
+      <div class="eyebrow">Режим дистанции</div>
+      <h1>Личный протокол</h1>
+      <div id="roleBadge" class="role-badge hidden"></div>
+    </header>
+
+    <section class="card anim-in" id="lockScreen" style="--delay: 80ms;">
+      <div class="title">Вход в учётную запись</div>
+      <div class="muted">Введите свою кодовую фразу (для Хозяина или для Кисы).</div>
+      <div class="row">
+        <input type="password" id="passInput" placeholder="Кодовая фраза..." autocomplete="off" />
+        <button id="unlockBtn" class="compact-btn" style="padding:10px 18px;">Войти</button>
+      </div>
+      <div class="toast" id="lockToast"></div>
+      <div class="muted">Тестовые фразы: <code>господин</code> / <code>киса</code></div>
+    </section>
+
+    <main class="app hidden" id="mainApp" style="gap:16px;">
+      <div class="banner anim-in" id="banner" style="--delay: 60ms;">
+        <div>
+          <div id="statusLabel" style="font-weight:600;"><span class="status-dot"></span>Связь активна</div>
+          <div class="muted" id="clockInfo"></div>
+          <div class="countdown-pill" id="countdownPill">До окна: --:--:--</div>
+        </div>
+        <div class="banner-actions">
+          <button class="pause-btn" id="pauseBtn" style="padding:7px 10px; font-size:12px;">Пауза</button>
+          <button class="secondary" id="lockBtn" style="padding:7px 10px; font-size:12px;">Выйти</button>
+        </div>
+      </div>
+
+      <div class="stats anim-in" style="--delay: 120ms;">
+        <div class="stat" id="statPts"><div class="l">Баланс Кисы</div><div class="v" id="pts">0</div></div>
+        <div class="stat" id="statDone"><div class="l">Отчётов</div><div class="v" id="done">0</div></div>
+        <div class="stat" id="statStreak"><div class="l">Серия</div><div class="v" id="streak">0</div></div>
+      </div>
+
+      <!-- АДМИН-ПАНЕЛЬ ГОСПОДИНА -->
+      <section class="card master-card hidden anim-in" id="adminPanel" style="--delay: 150ms;">
+        <div class="title gold">Админ-панель Господина</div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="codes">Коды и баланс</button>
+          <button class="tab-btn" data-tab="catalog">Приказы и награды</button>
+          <button class="tab-btn" data-tab="system">Режим и бэкап</button>
+        </div>
+
+        <div id="tab-codes" class="tab-pane" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="row">
+            <input type="number" id="genPts" placeholder="Баллы (+ или -)" value="15" />
+            <button id="genCodeBtn" class="compact-btn" style="padding:10px 14px;">Создать код</button>
+          </div>
+          <div class="mono-box" id="genCodeOut"></div>
+
+          <div class="title">Быстрые штрафы (локально / код)</div>
+          <div class="row" id="penaltyPresets">
+            <button type="button" class="danger mini" data-penalty="-5">-5</button>
+            <button type="button" class="danger mini" data-penalty="-10">-10</button>
+            <button type="button" class="danger mini" data-penalty="-15">-15</button>
+            <button type="button" class="danger mini" data-penalty="-25">-25</button>
+            <button type="button" class="secondary mini" id="genPenaltyCodeBtn">Код штрафа</button>
+          </div>
+
+          <div class="row">
+            <input type="text" id="genOrderText" placeholder="Персональный приказ для Кисы..." />
+            <button id="genOrderBtn" class="secondary compact-btn" style="padding:10px 14px;">Код приказа</button>
+          </div>
+          <div class="mono-box" id="genOrderOut"></div>
+
+          <div class="row">
+            <input type="text" id="verifyInput" placeholder="Вставьте доклад Кисы LDR|...|SIG:..." />
+            <button id="verifyBtn" class="secondary compact-btn" style="padding:10px 14px;">Проверить</button>
+          </div>
+          <div class="toast" id="verifyToast"></div>
+
+          <div class="row">
+            <button id="directPlusBtn" class="secondary">+10 баллов</button>
+            <button id="directMinusBtn" class="secondary">-10 баллов</button>
+            <button id="clearOrderBtn" class="secondary">Снять приказ</button>
+          </div>
+
+          <div class="title">Журнал запросов и выдач</div>
+          <div class="log-box" id="adminLog"></div>
+        </div>
+
+        <div id="tab-catalog" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="title">Добавить задание в пул</div>
+          <div class="row">
+            <input type="text" id="newTaskText" placeholder="Текст приказа..." />
+            <input type="text" id="newTaskProof" placeholder="Доказательство" value="текст" style="max-width:130px;" />
+            <input type="number" id="newTaskPts" placeholder="Баллы" value="15" style="max-width:92px;" />
+            <button id="addTaskBtn" class="compact-btn">Добавить</button>
+          </div>
+          <div id="adminTasksList"></div>
+
+          <div class="title" style="margin-top:4px;">Добавить привилегию</div>
+          <div class="row">
+            <input type="text" id="newRewardTitle" placeholder="Название привилегии..." />
+            <input type="number" id="newRewardCost" placeholder="Цена" value="30" style="max-width:92px;" />
+            <button id="addRewardBtn" class="secondary compact-btn">Добавить</button>
+          </div>
+          <div id="adminRewardsList"></div>
+        </div>
+
+        <div id="tab-system" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="row">
+            <input type="text" id="cfgTz" placeholder="Часовой пояс (напр. Europe/Berlin)" />
+            <input type="number" id="cfgHour" placeholder="Час окна" min="0" max="23" style="max-width:110px;" />
+            <button id="saveCfgBtn" class="compact-btn">Сохранить</button>
+          </div>
+          <div class="row">
+            <input type="text" id="cfgSalt" placeholder="Соль подписи (SIGN_SALT)" />
+            <button id="saveSaltBtn" class="secondary compact-btn">Обновить соль</button>
+          </div>
+          <div class="row">
+            <button id="exportJsonBtn" class="secondary">Экспорт JSON</button>
+            <button id="importJsonBtn" class="secondary">Импорт JSON</button>
+          </div>
+          <textarea id="backupArea" placeholder="JSON-состояние для копирования или вставки..."></textarea>
+          <div class="toast" id="adminToast"></div>
+
+          <div class="danger-zone">
+            <div class="title" style="color:var(--danger);">Экстренный сброс данных</div>
+            <div class="muted">Полностью удаляет локальный прогресс, журнал, использованные коды и текущую сессию.</div>
+            <button class="danger" id="wipeBtn">Экстренный сброс локальных данных</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card anim-in" style="--delay: 200ms;">
+        <div class="title">Текущий приказ для Кисы</div>
+        <div class="task-text" id="taskText">Запросите задание, когда готовы отчитаться.</div>
+        <div class="task-meta" id="taskMeta"></div>
+        <div class="row">
+          <button id="getTaskBtn">Получить приказ</button>
+          <button id="doneTaskBtn" class="secondary" disabled>Сдан</button>
+        </div>
+      </section>
+
+      <section class="card anim-in" style="--delay: 250ms;">
+        <div class="title">Дистанционные привилегии (списание баллов)</div>
+        <div id="rewards"></div>
+      </section>
+
+      <section class="card anim-in" style="--delay: 300ms;">
+        <div class="title" id="reportTitle">Доклад и коды от Хозяина</div>
+        <div class="row">
+          <button id="reportBtn" class="secondary">Сформировать доклад</button>
+        </div>
+        <div class="mono-box" id="reportBox"></div>
+        <div class="row">
+          <input type="text" id="codeInput" placeholder="Введите код или ORDER:текст..." />
+          <button id="codeBtn" class="compact-btn" style="padding:10px 16px;">Применить</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULTS = {
+      tz: "Europe/Minsk",
+      deadlineHour: 22,
+      salt: "LDR-SALT-CHANGE-ME",
+      masterPhraseDev: "господин",
+      kisaPhraseDev: "киса",
+      masterHash: "",
+      kisaHash: "",
+      tasks: [
+        { text: "Голосовое (до 20 сек): ласково и послушно доложи, как прошёл день и чего ждёшь от Хозяина.", pts: 15, proof: "голосовое" },
+        { text: "Скриншот чистого экрана или закрытых лишних вкладок на час — отчёт о дисциплине.", pts: 15, proof: "скриншот" },
+        { text: "Три коротких пункта: за что ты благодарна Хозяину сегодня.", pts: 10, proof: "текст" },
+        { text: "Короткий план на ближайшие часы: какие задачи закроешь до связи.", pts: 15, proof: "текст" },
+        { text: "Вечерний доклад ровно в контрольное окно: что сделала вовремя, а где ленилась.", pts: 25, proof: "голосовое / текст" }
+      ],
+      rewards: [
+        { id: "voice", title: "Ласковое голосовое / похвала от Хозяина", cost: 25 },
+        { id: "call", title: "Звонок по моему сценарию (тема и тайминг — мои)", cost: 50 },
+        { id: "choice", title: "Право выбрать фильм или плейлист на наш вечер", cost: 35 }
+      ]
+    };
+
+    const KEY = "ldr_protocol_admin_v1";
+    const SESSION_KEY = "ldr_protocol_role_session_v1";
+    let armedWipe = false;
+    let selectedPenalty = -10;
+
+    const defaultState = () => ({
+      pts: 0, done: 0, streak: 0, paused: false,
+      task: null, customOrder: null, usedCodes: [], redeemed: [], logs: [],
+      config: {
+        tz: DEFAULTS.tz,
+        deadlineHour: DEFAULTS.deadlineHour,
+        salt: DEFAULTS.salt,
+        masterPhraseDev: DEFAULTS.masterPhraseDev,
+        kisaPhraseDev: DEFAULTS.kisaPhraseDev,
+        masterHash: DEFAULTS.masterHash,
+        kisaHash: DEFAULTS.kisaHash
+      },
+      tasks: structuredClone(DEFAULTS.tasks),
+      rewards: structuredClone(DEFAULTS.rewards)
+    });
+
+    let state = JSON.parse(localStorage.getItem(KEY) || "null") || defaultState();
+    state.config = { ...defaultState().config, ...(state.config || {}) };
+    state.tasks = Array.isArray(state.tasks) && state.tasks.length ? state.tasks : structuredClone(DEFAULTS.tasks);
+    state.rewards = Array.isArray(state.rewards) && state.rewards.length ? state.rewards : structuredClone(DEFAULTS.rewards);
+    state.logs = Array.isArray(state.logs) ? state.logs : [];
+
+    let currentRole = sessionStorage.getItem(SESSION_KEY) || null;
+    let prevStats = { pts: state.pts, done: state.done, streak: state.streak };
+    const $ = (id) => document.getElementById(id);
+
+    document.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+
+    async function sha256Hex(text) {
+      if (globalThis.crypto?.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return `PLAIN:${text}`;
+    }
+
+    async function resolveHash(plain, presetHash) {
+      if (presetHash) return presetHash.trim().toLowerCase();
+      if (!plain) return "";
+      return sha256Hex(plain.trim().toLowerCase());
+    }
+
+    function checksum(str) {
+      let h = 2166136261;
+      const input = `${str}|${state.config.salt}`;
+      for (let i = 0; i < input.length; i++) {
+        h ^= input.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36).toUpperCase().slice(0, 6);
+    }
+
+    function addLog(text) {
+      const stamp = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      state.logs.unshift(`[${stamp}] ${text}`);
+      state.logs = state.logs.slice(0, 40);
+    }
+
+    function replayAnim(el, className) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    function animateNumber(el, from, to, duration = 420) {
+      if (from === to) { el.textContent = to; return; }
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(from + (to - from) * eased);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function getMasterClockParts() {
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat("ru-RU", {
+          timeZone: state.config.tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).formatToParts(now);
+        return {
+          hour: Number(parts.find(p => p.type === "hour").value),
+          minute: Number(parts.find(p => p.type === "minute").value),
+          second: Number(parts.find(p => p.type === "second").value)
+        };
+      } catch {
+        return { hour: now.getHours(), minute: now.getMinutes(), second: now.getSeconds() };
+      }
+    }
+
+    function formatDuration(totalSec) {
+      const s = Math.max(0, totalSec);
+      const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function updateCountdown() {
+      const { hour, minute, second } = getMasterClockParts();
+      const nowSec = hour * 3600 + minute * 60 + second;
+      const deadlineSec = Number(state.config.deadlineHour) * 3600;
+      const diff = deadlineSec - nowSec;
+      const pill = $("countdownPill");
+      if (!pill) return;
+
+      if (diff >= 0) {
+        pill.classList.remove("overdue");
+        pill.textContent = `До окна (${String(state.config.deadlineHour).padStart(2, "0")}:00): ${formatDuration(diff)}`;
+      } else {
+        pill.classList.add("overdue");
+        pill.textContent = `Окно закрыто • просрочка ${formatDuration(-diff)}`;
+      }
+
+      const windowState = hour <= state.config.deadlineHour ? "окно доклада открыто" : "контрольное окно закрыто";
+      $("clockInfo").textContent = `Время Хозяина (${state.config.tz}): ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} (${windowState})`;
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      if (role) sessionStorage.setItem(SESSION_KEY, role);
+      else sessionStorage.removeItem(SESSION_KEY);
+
+      const loggedIn = Boolean(role);
+      $("lockScreen").classList.toggle("hidden", loggedIn);
+      $("mainApp").classList.toggle("hidden", !loggedIn);
+
+      const badge = $("roleBadge");
+      badge.classList.toggle("hidden", !loggedIn);
+      if (role === "master") {
+        badge.textContent = "Учётная запись: Хозяин (Admin)";
+        badge.classList.remove("kisa");
+        $("adminPanel").classList.remove("hidden");
+        $("reportTitle").textContent = "Доклад и применение кодов";
+      } else if (role === "kisa") {
+        badge.textContent = "Учётная запись: Послушная киса";
+        badge.classList.add("kisa");
+        $("adminPanel").classList.add("hidden");
+        $("reportTitle").textContent = "Доклад и коды от Хозяина";
+      }
+      replayAnim(badge, "role-badge");
+      if (loggedIn) {
+        document.querySelectorAll("#mainApp .anim-in").forEach((el) => replayAnim(el, "anim-in"));
+        render({ animateStats: false });
+      }
+    }
+
+    function save(opts = {}) {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      render(opts);
+    }
+
+    function toast(msg, elId = "toast", cls = "") {
+      const el = $(elId);
+      el.className = "toast" + (cls ? ` ${cls}` : "");
+      el.textContent = msg;
+      if (msg) replayAnim(el, "show");
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3800);
+    }
+
+    function emergencyWipe(btnEl) {
+      if (currentRole !== "master") return;
+      if (!armedWipe) {
+        armedWipe = true;
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Подтвердить удаление (ещё раз)";
+        setTimeout(() => { armedWipe = false; btnEl.textContent = prev; }, 4000);
+        return;
+      }
+      armedWipe = false;
+      localStorage.removeItem(KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      state = defaultState();
+      prevStats = { pts: 0, done: 0, streak: 0 };
+      ["reportBox", "genCodeOut", "genOrderOut"].forEach(id => { $(id).textContent = ""; $(id).style.display = "none"; });
+      toast("Локальные данные удалены.", "lockToast");
+      setRole(null);
+    }
+
+    function renderAdminLists() {
+      const tBox = $("adminTasksList");
+      tBox.innerHTML = "";
+      state.tasks.forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `<div><div>${t.text}</div><div class="muted">${t.proof} • +${t.pts} б.</div></div>`;
+        const del = document.createElement("button");
+        del.className = "danger mini";
+        del.textContent = "Удалить";
+        del.onclick = () => {
+          if (state.tasks.length <= 1) return toast("Нужен хотя бы 1 приказ.", "adminToast", "err");
+          state.tasks.splice(idx, 1);
+          save({ animateStats: false });
+        };
+        row.appendChild(del);
+        tBox.appendChild(row);
+      });
+
+      const rBox = $("adminRewardsList");
+      rBox.innerHTML = "";
+      state.rewards.forEach((r, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `<div>${r.title} <span class="muted">(${r.cost} б.)</span></div>`;
+        const del = document.createElement("button");
+        del.className = "danger mini";
+        del.textContent = "Удалить";
+        del.onclick = () => {
+          state.rewards.splice(idx, 1);
+          save({ animateStats: false });
+        };
+        row.appendChild(del);
+        rBox.appendChild(row);
+      });
+
+      const logBox = $("adminLog");
+      logBox.innerHTML = state.logs.length
+        ? state.logs.map(line => `<div>${line}</div>`).join("")
+        : '<div class="muted">Пока записей нет.</div>';
+
+      $("cfgTz").value = state.config.tz;
+      $("cfgHour").value = state.config.deadlineHour;
+      $("cfgSalt").value = state.config.salt;
+    }
+
+    function render({ animateStats = true, swapTask = false } = {}) {
+      updateCountdown();
+
+      $("banner").classList.toggle("paused", state.paused);
+      $("statusLabel").innerHTML = state.paused
+        ? '<span class="status-dot"></span>Пауза / стоп-сигнал активен'
+        : '<span class="status-dot"></span>Связь активна';
+      $("pauseBtn").textContent = state.paused ? "Снять паузу" : "Пауза";
+
+      if (animateStats) {
+        animateNumber($("pts"), prevStats.pts, state.pts);
+        animateNumber($("done"), prevStats.done, state.done);
+        animateNumber($("streak"), prevStats.streak, state.streak);
+        if (prevStats.pts !== state.pts) replayAnim($("statPts"), "bump");
+        if (prevStats.done !== state.done) replayAnim($("statDone"), "bump");
+        if (prevStats.streak !== state.streak) replayAnim($("statStreak"), "bump");
+      } else {
+        $("pts").textContent = state.pts;
+        $("done").textContent = state.done;
+        $("streak").textContent = state.streak;
+      }
+      prevStats = { pts: state.pts, done: state.done, streak: state.streak };
+
+      $("getTaskBtn").disabled = state.paused;
+      const taskEl = $("taskText");
+      if (state.customOrder) {
+        taskEl.textContent = state.customOrder;
+        $("taskMeta").textContent = "Персональный приказ Хозяина";
+        $("doneTaskBtn").disabled = state.paused;
+      } else if (state.task) {
+        taskEl.textContent = state.task.text;
+        $("taskMeta").textContent = `Доказательство: ${state.task.proof} • +${state.task.pts} баллов`;
+        $("doneTaskBtn").disabled = state.paused;
+      } else {
+        taskEl.textContent = "Запросите задание, когда готовы отчитаться.";
+        $("taskMeta").textContent = "";
+        $("doneTaskBtn").disabled = true;
+      }
+      if (swapTask) replayAnim(taskEl, "swap");
+
+      const box = $("rewards");
+      box.innerHTML = "";
+      state.rewards.forEach((r) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        const canAfford = !state.paused && state.pts >= r.cost;
+        row.innerHTML = `<div><div>${r.title}</div><div class="muted">${r.cost} баллов</div></div>`;
+        const btn = document.createElement("button");
+        btn.className = "mini";
+        btn.textContent = "Запросить";
+        btn.disabled = !canAfford;
+        btn.onclick = () => {
+          state.pts -= r.cost;
+          state.redeemed.push({ id: r.id, at: Date.now() });
+          addLog(`Запрос привилегии «${r.title}» (-${r.cost} б.)`);
+          toast(`Списано ${r.cost}. Отправьте доклад Хозяину.`);
+          save();
+        };
+        row.appendChild(btn);
+        box.appendChild(row);
+      });
+
+      if (currentRole === "master") renderAdminLists();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["codes", "catalog", "system"].forEach(name => {
+          $(`tab-${name}`).classList.toggle("hidden", name !== tab);
+        });
+      };
+    });
+
+    async function tryUnlock() {
+      const raw = $("passInput").value.trim().toLowerCase();
+      if (!raw) return;
+      const digest = await sha256Hex(raw);
+      const masterHash = await resolveHash(state.config.masterPhraseDev, state.config.masterHash);
+      const kisaHash = await resolveHash(state.config.kisaPhraseDev, state.config.kisaHash);
+
+      if (masterHash && digest === masterHash) {
+        $("passInput").value = "";
+        toast("", "lockToast");
+        setRole("master");
+      } else if (kisaHash && digest === kisaHash) {
+        $("passInput").value = "";
+        toast("", "lockToast");
+        setRole("kisa");
+      } else {
+        replayAnim($("lockScreen"), "shake");
+        toast("Неверная кодовая фраза.", "lockToast", "err");
+      }
+    }
+
+    function createSignedCode(delta) {
+      const nonce = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const base = `C:${delta}:${nonce}`;
+      const code = `${base}:${checksum(base)}`;
+      const out = $("genCodeOut");
+      out.textContent = code;
+      out.style.display = "block";
+      replayAnim(out, "mono-box");
+      addLog(`Сгенерирован код ${code}`);
+      navigator.clipboard?.writeText(code).catch(() => {});
+      save({ animateStats: false });
+      toast("Код скопирован — отправьте его Кисе.", "toast", "ok");
+    }
+
+    document.querySelectorAll("#penaltyPresets button[data-penalty]").forEach(btn => {
+      btn.onclick = () => {
+        selectedPenalty = parseInt(btn.dataset.penalty, 10);
+        state.pts = Math.max(0, state.pts + selectedPenalty);
+        addLog(`Быстрый штраф ${selectedPenalty} б. (локально)`);
+        save();
+        toast(`Применён штраф ${selectedPenalty} баллов.`, "toast", "err");
+      };
+    });
+
+    $("genPenaltyCodeBtn").onclick = () => createSignedCode(selectedPenalty);
+
+    $("genCodeBtn").onclick = () => {
+      const delta = parseInt($("genPts").value, 10);
+      if (!delta || Number.isNaN(delta)) return;
+      createSignedCode(delta);
+    };
+
+    $("genOrderBtn").onclick = () => {
+      const text = $("genOrderText").value.trim();
+      if (!text) return;
+      const cmd = `ORDER:${text}`;
+      const out = $("genOrderOut");
+      out.textContent = cmd;
+      out.style.display = "block";
+      replayAnim(out, "mono-box");
+      addLog(`Создан приказ: ${text}`);
+      navigator.clipboard?.writeText(cmd).catch(() => {});
+      save({ animateStats: false });
+      toast("Команда приказа скопирована.", "toast", "ok");
+    };
+
+    $("verifyBtn").onclick = () => {
+      const raw = $("verifyInput").value.trim();
+      const idx = raw.lastIndexOf("|SIG:");
+      if (idx === -1) return toast("Неверный формат доклада.", "verifyToast", "err");
+      const base = raw.slice(0, idx);
+      const sig = raw.slice(idx + 5);
+      if (checksum(base) === sig) {
+        addLog(`Проверен доклад: ${base}`);
+        save({ animateStats: false });
+        toast("Подпись верна — доклад подлинный.", "verifyToast", "ok");
+      } else {
+        toast("Подпись не совпадает — данные изменены.", "verifyToast", "err");
+      }
+    };
+
+    $("directPlusBtn").onclick = () => { state.pts += 10; addLog("Хозяин начислил +10 б."); save(); toast("+10 баллов."); };
+    $("directMinusBtn").onclick = () => { state.pts = Math.max(0, state.pts - 10); addLog("Хозяин списал -10 б."); save(); toast("-10 баллов."); };
+    $("clearOrderBtn").onclick = () => { state.customOrder = null; addLog("Хозяин снял персональный приказ."); save({ animateStats: false, swapTask: true }); toast("Приказ снят."); };
+
+    $("addTaskBtn").onclick = () => {
+      const text = $("newTaskText").value.trim();
+      const proof = $("newTaskProof").value.trim() || "текст";
+      const pts = parseInt($("newTaskPts").value, 10) || 15;
+      if (!text) return;
+      state.tasks.push({ text, proof, pts });
+      $("newTaskText").value = "";
+      addLog(`Добавлен приказ (+${pts} б.)`);
+      save({ animateStats: false });
+      toast("Приказ добавлен.", "adminToast", "ok");
+    };
+
+    $("addRewardBtn").onclick = () => {
+      const title = $("newRewardTitle").value.trim();
+      const cost = parseInt($("newRewardCost").value, 10) || 30;
+      if (!title) return;
+      state.rewards.push({ id: `r_${Date.now().toString(36)}`, title, cost });
+      $("newRewardTitle").value = "";
+      addLog(`Добавлена привилегия «${title}»`);
+      save({ animateStats: false });
+      toast("Привилегия добавлена.", "adminToast", "ok");
+    };
+
+    $("saveCfgBtn").onclick = () => {
+      const tz = $("cfgTz").value.trim() || "Europe/Minsk";
+      const hour = Math.min(23, Math.max(0, parseInt($("cfgHour").value, 10) || 22));
+      state.config.tz = tz;
+      state.config.deadlineHour = hour;
+      addLog(`Обновлён график: ${tz}, до ${hour}:00`);
+      save({ animateStats: false });
+      toast("График сохранён.", "adminToast", "ok");
+    };
+
+    $("saveSaltBtn").onclick = () => {
+      const salt = $("cfgSalt").value.trim();
+      if (!salt) return;
+      state.config.salt = salt;
+      addLog("Обновлена соль подписи");
+      save({ animateStats: false });
+      toast("Соль обновлена.", "adminToast", "ok");
+    };
+
+    $("exportJsonBtn").onclick = () => {
+      $("backupArea").value = JSON.stringify(state, null, 2);
+      toast("JSON выгружен в поле ниже.", "adminToast", "ok");
+    };
+
+    $("importJsonBtn").onclick = () => {
+      try {
+        const parsed = JSON.parse($("backupArea").value);
+        state = { ...defaultState(), ...parsed };
+        save({ swapTask: true });
+        toast("Состояние импортировано.", "adminToast", "ok");
+      } catch {
+        toast("Некорректный JSON.", "adminToast", "err");
+      }
+    };
+
+    $("unlockBtn").onclick = tryUnlock;
+    $("passInput").addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+    $("lockBtn").onclick = () => setRole(null);
+    $("wipeBtn").onclick = (e) => emergencyWipe(e.currentTarget);
+
+    $("pauseBtn").onclick = () => {
+      state.paused = !state.paused;
+      addLog(state.paused ? "Включена пауза" : "Пауза снята");
+      toast(state.paused ? "Пауза включена. Давление снято." : "Режим протокола возобновлён.");
+      save({ animateStats: false });
+    };
+
+    $("getTaskBtn").onclick = () => {
+      state.customOrder = null;
+      state.task = state.tasks[Math.floor(Math.random() * state.tasks.length)];
+      save({ animateStats: false, swapTask: true });
+    };
+
+    $("doneTaskBtn").onclick = () => {
+      if (state.customOrder) {
+        state.customOrder = null;
+        state.done += 1;
+        state.streak += 1;
+        addLog("Сдан персональный приказ");
+        toast("Персональный приказ отмечен как сданный.");
+        save({ swapTask: true });
+        return;
+      }
+      if (!state.task) return;
+      state.pts += state.task.pts;
+      state.done += 1;
+      const { hour } = getMasterClockParts();
+      state.streak += hour <= state.config.deadlineHour ? 1 : 0;
+      addLog(`Сдан приказ (+${state.task.pts} б.)`);
+      toast(`Умница: +${state.task.pts} баллов. Отправь доклад Хозяину.`);
+      state.task = null;
+      save({ swapTask: true });
+    };
+
+    $("reportBtn").onclick = () => {
+      const base = `LDR|PTS:${state.pts}|DONE:${state.done}|STR:${state.streak}|RED:${state.redeemed.length}|PAUSED:${state.paused ? 1 : 0}`;
+      const line = `${base}|SIG:${checksum(base)}`;
+      const out = $("reportBox");
+      out.textContent = line;
+      out.style.display = "block";
+      replayAnim(out, "mono-box");
+      navigator.clipboard?.writeText(line).catch(() => {});
+      toast("Доклад скопирован.");
+    };
+
+    $("codeBtn").onclick = () => {
+      const raw = $("codeInput").value.trim();
+      $("codeInput").value = "";
+      if (!raw) return;
+
+      if (raw.toUpperCase().startsWith("ORDER:")) {
+        state.customOrder = raw.slice(6).trim();
+        state.paused = false;
+        addLog(`Применён приказ: ${state.customOrder}`);
+        toast("Получен новый приказ от Хозяина.");
+        save({ animateStats: false, swapTask: true });
+        return;
+      }
+
+      if (raw.toUpperCase() === "RESET") {
+        state = defaultState();
+        toast("Счётчики обнулены.");
+        return save({ swapTask: true });
+      }
+
+      const parts = raw.toUpperCase().split(":");
+      if (parts.length === 4 && parts[0] === "C") {
+        const base = `${parts[0]}:${parts[1]}:${parts[2]}`;
+        if (checksum(base) !== parts[3]) return toast("Подпись кода неверна.", "toast", "err");
+        if (state.usedCodes.includes(raw.toUpperCase())) return toast("Этот код уже использован.", "toast", "err");
+        const delta = parseInt(parts[1], 10);
+        if (Number.isNaN(delta)) return toast("Ошибка в баллах кода.", "toast", "err");
+        state.pts = Math.max(0, state.pts + delta);
+        state.usedCodes.push(raw.toUpperCase());
+        addLog(`Применён код ${raw.toUpperCase()} (${delta >= 0 ? "+" : ""}${delta} б.)`);
+        toast(delta >= 0 ? `Умница! Начислено +${delta} баллов.` : `Штраф: ${delta} баллов.`);
+        return save();
+      }
+
+      toast("Код не распознан.", "toast", "err");
+    };
+
+    setInterval(() => {
+      if (currentRole) updateCountdown();
+    }, 1000);
+
+    setRole(currentRole);
+  </script>
+</body>
+</html>
